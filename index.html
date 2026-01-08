@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflection & Refraction of Light - NCTB Class 9-10 Physics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="20" cy="20" r="1" fill="url(%23a)"/><circle cx="80" cy="80" r="1" fill="url(%23a)"/><circle cx="50" cy="10" r="0.5" fill="url(%23a)"/><circle cx="10" cy="60" r="0.5" fill="url(%23a)"/><circle cx="90" cy="40" r="0.5" fill="url(%23a)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+            animation: sparkle 20s linear infinite;
+        }
+        @keyframes sparkle {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #fff;
+            margin: 0;
+            font-size: 2.8em;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+        }
+        header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2em;
+            margin: 10px 0 0;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 15px;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        nav button.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        section {
+            display: none;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideIn 0.6s ease-out;
+            backdrop-filter: blur(10px);
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        section.active {
+            display: block;
+        }
+        h2 {
+            color: #4a90e2;
+            font-size: 2.2em;
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .theory {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .theory h3 {
+            color: #4a90e2;
+            font-size: 1.5em;
+        }
+        .theory p {
+            line-height: 1.8;
+            text-align: justify;
+            font-weight: 300;
+        }
+        .formula {
+            background: rgba(74,144,226,0.1);
+            border-left: 4px solid #4a90e2;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+        }
+        .simulation {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #4a90e2;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(74,144,226,0.3);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .simulation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .simulation:hover::before {
+            left: 100%;
+        }
+        .simulation:hover {
+            transform: scale(1.02);
+        }
+        .toggle-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #4a90e2;
+            font-weight: bold;
+            z-index: 1;
+            transition: transform 0.3s;
+        }
+        .toggle-btn:hover {
+            transform: scale(1.2);
+        }
+        .simulation h3 {
+            color: #4a90e2;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            margin-top: 10px;
+        }
+        .simulation p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .sim-content {
+            transition: all 0.3s ease;
+        }
+        .simulation.collapsed .sim-content {
+            display: none;
+        }
+        canvas {
+            border: 2px solid #4a90e2;
+            display: block;
+            margin: 15px auto;
+            background: linear-gradient(to bottom, #fff 50%, #e1f5fe 50%);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: crosshair;
+        }
+        canvas:hover {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="%234a90e2" stroke-width="2"/></svg>'), crosshair;
+        }
+        .controls {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .controls input {
+            margin: 5px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #4a90e2;
+        }
+        .controls button {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .controls button:hover {
+            background: linear-gradient(135deg, #357abd 0%, #4a90e2 100%);
+        }
+        .info {
+            text-align: center;
+            color: #4a90e2;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            color: rgba(255,255,255,0.8);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+        /* Quiz Styles */
+        .quiz-question {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        .quiz-question h4 {
+            color: #4a90e2;
+            margin-bottom: 10px;
+        }
+        .quiz-options label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        .quiz-options input[type="radio"] {
+            margin-right: 10px;
+        }
+        #quizResults {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8, #d4edda);
+            border-radius: 10px;
+            color: #155724;
+        }
+        #startQuizBtn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        #startQuizBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        #submitQuizBtn {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Reflection & Refraction of Light</h1>
+        <p>Immersive Simulations</p>
+    </header>
+    
+    <nav>
+        <button onclick="showSection('reflection')" class="active">Reflection of Light</button>
+        <button onclick="showSection('refraction')">Refraction of Light</button>
+        <button onclick="showSection('quiz')">Quiz</button>
+    </nav>
+    
+    <section id="reflection" class="active">
+        <h2>Chapter 8: Reflection of Light</h2>
+        
+        <div class="theory">
+            <h3>Key Concepts from NCTB Physics Book</h3>
+            <p><strong>Laws of Reflection:</strong> Incident ray, reflected ray, and normal lie in the same plane. Angle of incidence equals angle of reflection (i = r).</p>
+            <div class="formula">Laws: (1) i = r, (2) Incident, reflected, normal in same plane</div>
+            <p><strong>Plane Mirror:</strong> Virtual, erect, same size image, laterally inverted. Image distance = object distance.</p>
+            <div class="formula">Image distance = Object distance</div>
+            <p><strong>Spherical Mirrors:</strong> Concave: converging; Convex: diverging. Mirror formula: 1/f = 1/v + 1/u.</p>
+            <div class="formula">Mirror Formula: 1/f = 1/v + 1/u<br>Magnification: m = -v/u</div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Laws of Reflection (Plane Mirror)</h3>
+            <p>Drag the red source to change incident ray. Verify i = r always.</p>
+            <div class="sim-content">
+                <div class="formula" id="refFormula1">Formula: i = r</div>
+                <div class="controls">
+                    <button onclick="resetReflection1()">Reset</button>
+                </div>
+                <canvas id="reflectionCanvas1" width="600" height="400"></canvas>
+                <div class="info" id="reflectionInfo1">Drag the red dot!</div>
+            </div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Image Formation in Plane Mirror</h3>
+            <p>Drag object (yellow circle) to see virtual image (green circle) behind mirror.</p>
+            <div class="sim-content">
+                <div class="formula" id="refFormula2">Formula: v = -u (virtual image)</div>
+                <div class="controls">
+                    <button onclick="resetReflection2()">Reset</button>
+                </div>
+                <canvas id="reflectionCanvas2" width="600" height="400"></canvas>
+                <div class="info" id="reflectionInfo2">Object & Image distances equal!</div>
+            </div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Concave Mirror - Solar Focus</h3>
+            <p>Adjust object distance. See rays converge at focus for solar cooker.</p>
+            <div class="sim-content">
+                <div class="formula" id="refFormula3">Formula: 1/f = 1/v + 1/u (f = 100 px)</div>
+                <div class="controls">
+                    <label>Object Distance: </label>
+                    <input type="range" id="objDist" min="100" max="400" value="200">
+                    <span id="distValue">200</span>
+                    <button onclick="resetReflection3()">Reset</button>
+                </div>
+                <canvas id="reflectionCanvas3" width="600" height="400"></canvas>
+                <div class="info" id="reflectionInfo3">Focus sunlight at yellow point!</div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="refraction">
+        <h2>Chapter 9: Refraction of Light</h2>
+        
+        <div class="theory">
+            <h3>Key Concepts from NCTB Physics Book</h3>
+            <p><strong>Laws of Refraction:</strong> Incident, refracted ray, normal in same plane. Snell's Law: n = sin i / sin r.</p>
+            <div class="formula">Snell's Law: n = sin i / sin r<br>Refractive Index: n = c / v</div>
+            <p><strong>Refractive Index:</strong> n = c/v. Light bends towards normal in denser medium.</p>
+            <p><strong>Lenses:</strong> Convex: converging; Concave: diverging. Lens formula: 1/f = 1/v - 1/u.</p>
+            <div class="formula">Lens Formula: 1/f = 1/v - 1/u<br>Magnification: m = v / u</div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Refraction at Air-Water Interface</h3>
+            <p>Drag red source. See bending towards normal. Blue waves show water medium. Dashed line: apparent straight path.</p>
+            <div class="sim-content">
+                <div class="formula" id="refracFormula1">Formula: n_water = sin i / sin r (n=1.33)</div>
+                <div class="controls">
+                    <button onclick="resetRefraction1()">Reset</button>
+                </div>
+                <canvas id="refractionCanvas1" width="600" height="400"></canvas>
+                <div class="info" id="refractionInfo1">Drag the red dot!</div>
+            </div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Refraction Through Glass Slab</h3>
+            <p>Drag source. Observe lateral shift (emergent parallel to incident).</p>
+            <div class="sim-content">
+                <div class="formula" id="refracFormula2">Formula: Lateral shift = t * sin(i - r) / cos r (t=slab thickness)</div>
+                <div class="controls">
+                    <button onclick="resetRefraction2()">Reset</button>
+                </div>
+                <canvas id="refractionCanvas2" width="600" height="400"></canvas>
+                <div class="info" id="refractionInfo2">No net deviation, but shift!</div>
+            </div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Apparent Depth (Coin in Water)</h3>
+            <p>Adjust water level. See coin appear shallower due to refraction. Dashed line: apparent path.</p>
+            <div class="sim-content">
+                <div class="formula" id="refracFormula3">Formula: Apparent depth = Real depth / n</div>
+                <div class="controls">
+                    <label>Water Depth: </label>
+                    <input type="range" id="waterDepth" min="50" max="200" value="100">
+                    <span id="depthValue">100</span>
+                    <button onclick="resetRefraction3()">Reset</button>
+                </div>
+                <canvas id="refractionCanvas3" width="600" height="400"></canvas>
+                <div class="info" id="refractionInfo3">Apparent = Real / n (n=1.33)</div>
+            </div>
+        </div>
+        
+        <div class="simulation">
+            <button class="toggle-btn" onclick="toggleSim(this)">-</button>
+            <h3>Interactive: Convex Lens Ray Tracing</h3>
+            <p>Adjust object distance. Trace principal rays to find image.</p>
+            <div class="sim-content">
+                <div class="formula" id="refracFormula4">Formula: 1/f = 1/v - 1/u (f=80 px)</div>
+                <div class="controls">
+                    <label>Object Distance: </label>
+                    <input type="range" id="lensObjDist" min="100" max="300" value="150">
+                    <span id="lensDistValue">150</span>
+                    <button onclick="resetRefraction4()">Reset</button>
+                </div>
+                <canvas id="refractionCanvas4" width="600" height="400"></canvas>
+                <div class="info" id="refractionInfo4">Image forms where rays meet!</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <h2>Physics Quiz: Reflection & Refraction of Light (NCTB Class 9-10)</h2>
+        <p style="text-align: center; color: #555;">Test your knowledge with 30 random MCQ questions from Chapters 8 & 9. Questions vary each time!</p>
+        <div id="quizContainer">
+            <button id="startQuizBtn" onclick="startQuiz()">Start Quiz</button>
+        </div>
+        <div id="quizForm" style="display: none;"></div>
+        <div id="quizResults" style="display: none;"></div>
+    </section>
+    
+    
+    <script>
+        function showSection(sectionName) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionName).classList.add('active');
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function toggleSim(btn) {
+            const sim = btn.closest('.simulation');
+            if (sim.classList.contains('collapsed')) {
+                sim.classList.remove('collapsed');
+                btn.textContent = '-';
+            } else {
+                sim.classList.add('collapsed');
+                btn.textContent = '+';
+            }
+        }
+        
+        
+        const questions = [
+            {
+                q: "According to the laws of reflection, the angle of incidence is equal to the angle of reflection. What is the second law?",
+                options: ["Incident ray, reflected ray, and normal lie in the same plane.", "Light bends at the surface.", "Image is always real.", "Refraction occurs."],
+                answer: 0
+            },
+            {
+                q: "In a plane mirror, the image formed is:",
+                options: ["Real and inverted", "Virtual and erect", "Real and erect", "Virtual and inverted"],
+                answer: 1
+            },
+            {
+                q: "The image in a plane mirror is laterally inverted. What does this mean?",
+                options: ["Left appears right", "Up appears down", "Size is magnified", "Distance is doubled"],
+                answer: 0
+            },
+            {
+                q: "For a plane mirror, the distance of the image from the mirror is equal to:",
+                options: ["Half the object distance", "Twice the object distance", "Equal to object distance", "Zero"],
+                answer: 2
+            },
+            {
+                q: "A concave mirror is also known as a:",
+                options: ["Diverging mirror", "Converging mirror", "Plane mirror", "Parabolic mirror"],
+                answer: 1
+            },
+            {
+                q: "The focal length f of a spherical mirror is related to radius of curvature R by:",
+                options: ["f = R", "f = R/2", "f = 2R", "f = R^2"],
+                answer: 1
+            },
+            {
+                q: "In the mirror formula 1/f = 1/v + 1/u, the sign convention uses Cartesian sign convention where:",
+                options: ["Distances to the left are positive", "Distances to the right are positive", "Object distance u is always positive", "Image distance v is always negative"],
+                answer: 0
+            },
+            {
+                q: "Magnification m for mirrors is given by:",
+                options: ["m = u/v", "m = -v/u", "m = f/u", "m = v/f"],
+                answer: 1
+            },
+            {
+                q: "For a convex mirror, the image is always:",
+                options: ["Real and magnified", "Virtual and erect", "Real and diminished", "Virtual and inverted"],
+                answer: 1
+            },
+            {
+                q: "The pole of a spherical mirror is:",
+                options: ["The center of curvature", "The principal focus", "The center of the mirror", "The vertex"],
+                answer: 3
+            },
+            {
+                q: "When object is at infinity for concave mirror, image is formed at:",
+                options: ["Center of curvature", "Focus", "Pole", "Infinity"],
+                answer: 1
+            },
+            {
+                q: "The laws of refraction state that incident ray, refracted ray, and normal lie in the same plane. The second law is:",
+                options: ["i = r", "n = sin i / sin r", "Light bends away from normal", "Total internal reflection"],
+                answer: 1
+            },
+            {
+                q: "Refractive index n is defined as:",
+                options: ["Speed of light in vacuum / speed in medium", "Wavelength in vacuum / wavelength in medium", "Frequency in medium / frequency in vacuum", "Sin r / sin i"],
+                answer: 0
+            },
+            {
+                q: "Light bends towards the normal when entering from rarer to denser medium because:",
+                options: ["Speed increases", "Speed decreases", "Wavelength increases", "Frequency changes"],
+                answer: 1
+            },
+            {
+                q: "Snell's law is n1 sin i = n2 sin r. For air to glass (n=1.5), if i=30°, r is approximately:",
+                options: ["19.5°", "30°", "45°", "60°"],
+                answer: 0
+            },
+            {
+                q: "In refraction through a glass slab, the emergent ray is:",
+                options: ["Parallel to incident ray with deviation", "Perpendicular to incident ray", "Parallel with no shift", "Shifted laterally"],
+                answer: 3
+            },
+            {
+                q: "Lateral shift in a slab is given by t sin(i - r)/cos r, where t is:",
+                options: ["Angle of incidence", "Thickness of slab", "Refractive index", "Wavelength"],
+                answer: 1
+            },
+            {
+                q: "Apparent depth of an object in water (n=4/3) is:",
+                options: ["Real depth × n", "Real depth / n", "Real depth × 1/n", "Real depth + n"],
+                answer: 1
+            },
+            {
+                q: "A convex lens is:",
+                options: ["Diverging", "Converging", "Plane", "Concave"],
+                answer: 1
+            },
+            {
+                q: "Lens formula is:",
+                options: ["1/f = 1/v + 1/u", "1/f = 1/v - 1/u", "1/f = 1/u - 1/v", "f = v + u"],
+                answer: 1
+            },
+            {
+                q: "Power of a lens P =",
+                options: ["1/f (in m)", "f (in m)", "v/u", "-v/u"],
+                answer: 0
+            },
+            {
+                q: "For convex lens, when object is between F and 2F, image is:",
+                options: ["Virtual, erect, magnified", "Real, inverted, magnified", "Real, inverted, diminished", "Virtual, erect, diminished"],
+                answer: 1
+            },
+            {
+                q: "Critical angle is the angle of incidence for which angle of refraction is:",
+                options: ["0°", "45°", "90°", "180°"],
+                answer: 2
+            },
+            {
+                q: "Total internal reflection occurs when light goes from:",
+                options: ["Rarer to denser", "Denser to rarer, i > critical angle", "Denser to rarer, i < critical", "Air to vacuum"],
+                answer: 1
+            },
+            {
+                q: "In concave mirror, principal section is:",
+                options: ["A plane perpendicular to mirror passing through pole and focus", "Parallel to mirror", "Through center only", "Random plane"],
+                answer: 0
+            },
+            {
+                q: "For plane mirror, number of images formed by two parallel mirrors is:",
+                options: ["1", "2", "Infinite", "0"],
+                answer: 2
+            },
+            {
+                q: "The ratio of speed of light in vacuum to medium is:",
+                options: ["Wavelength", "Refractive index", "Frequency", "Critical angle"],
+                answer: 1
+            },
+            {
+                q: "In lens, magnification m =",
+                options: ["-v/u", "v/u", "u/v", "-u/v"],
+                answer: 1
+            },
+            {
+                q: "When object is at focus of convex lens, image is at:",
+                options: ["Infinity", "Focus", "2F", "Pole"],
+                answer: 0
+            },
+            {
+                q: "Mirage is due to:",
+                options: ["Reflection", "Refraction", "Total internal reflection", "Diffraction"],
+                answer: 2
+            },
+            {
+                q: "The center of curvature of a mirror is at distance:",
+                options: ["f", "2f", "f/2", "Infinity"],
+                answer: 1
+            },
+            {
+                q: "For concave lens, image is always:",
+                options: ["Real", "Virtual and erect", "Inverted", "Magnified"],
+                answer: 1
+            },
+            {
+                q: "Snell's law is derived from:",
+                options: ["Fermat's principle", "Huygens principle", "Wave theory", "All of above"],
+                answer: 3
+            },
+            {
+                q: "Apparent depth formula assumes:",
+                options: ["Small angle of view", "Large angle", "No refraction", "Reflection"],
+                answer: 0
+            },
+            {
+                q: "In spherical mirrors, paraxial rays are:",
+                options: ["Rays parallel to principal axis", "Rays at large angles", "Rays from infinity", "All rays"],
+                answer: 0
+            }
+        ];
+
+        let currentQuiz = [];
+        let timerInterval;
+        let timeLeft;
+
+        function startQuiz() {
+            // Shuffle and select 30 questions
+            const shuffled = questions.sort(() => 0.5 - Math.random()).slice(0, 30);
+            currentQuiz = shuffled.map((q, index) => ({ ...q, id: index }));
+
+            const formHtml = `
+                <div id="timer" style="text-align: center; font-size: 1.5em; color: #dc3545; margin: 20px 0; font-weight: bold;"></div>
+                <form id="quizFormElement">
+                    ${currentQuiz.map((item, idx) => `
+                        <div class="quiz-question">
+                            <h4>Q${idx + 1}: ${item.q}</h4>
+                            <div class="quiz-options">
+                                ${item.options.map((opt, optIdx) => `
+                                    <label><input type="radio" name="q${idx}" value="${optIdx}"> ${String.fromCharCode(65 + optIdx)}. ${opt}</label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    <button type="button" id="submitQuizBtn" onclick="submitQuiz()">Submit Quiz</button>
+                </form>
+            `;
+            document.getElementById('quizForm').innerHTML = formHtml;
+            document.getElementById('quizForm').style.display = 'block';
+            document.getElementById('startQuizBtn').style.display = 'none';
+
+            // Start 30-minute timer
+            timeLeft = 1800; // 30 minutes in seconds
+            document.getElementById('timer').innerHTML = `Time: 30:00`;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const min = Math.floor(timeLeft / 60);
+                const sec = timeLeft % 60;
+                document.getElementById('timer').innerHTML = `Time: ${min}:${sec.toString().padStart(2, '0')}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer').innerHTML = 'Time Up!';
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            let score = 0;
+            currentQuiz.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === item.answer) {
+                    score++;
+                }
+            });
+
+            const percentage = (score / 30 * 100).toFixed(1);
+            const resultsHtml = `
+                <h3>Your Score: ${score}/30 (${percentage}%)</h3>
+                <p>${percentage >= 80 ? 'Excellent!' : percentage >= 60 ? 'Good!' : percentage >= 40 ? 'Fair!' : 'Keep Studying!'}</p>
+                <button onclick="startQuiz()">Retake Quiz</button>
+            `;
+            document.getElementById('quizResults').innerHTML = resultsHtml;
+            document.getElementById('quizResults').style.display = 'block';
+            document.getElementById('quizForm').style.display = 'none';
+        }
+        
+        // Reflection Sims
+        // 1. Plane Mirror Drag
+        const rc1 = document.getElementById('reflectionCanvas1');
+        const rctx1 = rc1.getContext('2d');
+        const ip1 = { x: 300, y: 200 };
+        let sp1 = { x: 200, y: 100 };
+        let dragging1 = false;
+        function drawRef1() {
+            rctx1.clearRect(0, 0, 600, 400);
+            // Mirror
+            rctx1.strokeStyle = '#000'; rctx1.lineWidth = 2;
+            rctx1.beginPath(); rctx1.moveTo(0,200); rctx1.lineTo(600,200); rctx1.stroke();
+            rctx1.fillStyle = '#000';
+            rctx1.font = '12px Arial';
+            rctx1.fillText('Plane Mirror', 250, 190);
+            // Source
+            rctx1.beginPath(); rctx1.arc(sp1.x, sp1.y, 6, 0, 2*Math.PI); rctx1.fillStyle='red'; rctx1.fill(); rctx1.strokeStyle='black'; rctx1.lineWidth=2; rctx1.stroke();
+            // Incident
+            const dx = ip1.x - sp1.x;
+            const dy = ip1.y - sp1.y;
+            const len = Math.sqrt(dx*dx + dy*dy);
+            rctx1.beginPath(); rctx1.moveTo(sp1.x,sp1.y); rctx1.lineTo(ip1.x,ip1.y); rctx1.strokeStyle='#ff0000'; rctx1.lineWidth=2; rctx1.stroke();
+            rctx1.fillStyle = '#ff0000';
+            rctx1.font = 'italic 10px Arial';
+            const incLabelX = sp1.x + dx * 0.3;
+            const incLabelY = sp1.y + dy * 0.3 - 10;
+            rctx1.fillText('Incident Ray', incLabelX, incLabelY);
+            // Normal
+            rctx1.beginPath(); rctx1.moveTo(ip1.x,ip1.y-50); rctx1.lineTo(ip1.x,ip1.y+50); rctx1.strokeStyle='#00ff00'; rctx1.lineWidth=1; rctx1.stroke();
+            rctx1.fillStyle = '#00ff00';
+            rctx1.fillText('Normal', ip1.x + 5, ip1.y - 60);
+            // Angle labels (non-overlapping)
+            const ang = Math.atan2(dy, dx);
+            const iRad = Math.PI / 2 - Math.abs(ang);
+            const iDeg = iRad * 180 / Math.PI;
+            rctx1.fillStyle = '#ff0000';
+            rctx1.font = 'bold 12px Arial';
+            rctx1.fillText(`∠i = ${iDeg.toFixed(1)}°`, sp1.x - 50, sp1.y + 20);
+            rctx1.fillStyle = '#0000ff';
+            rctx1.fillText(`∠r = ${iDeg.toFixed(1)}°`, ip1.x + 10, ip1.y + 60);
+            // Reflected
+            const refAng = Math.PI - 2 * ang;
+            const rdx = Math.cos(refAng) * len;
+            const rdy = Math.sin(refAng) * len;
+            rctx1.beginPath(); rctx1.moveTo(ip1.x,ip1.y); rctx1.lineTo(ip1.x + rdx, ip1.y + rdy); rctx1.strokeStyle='#0000ff'; rctx1.lineWidth=2; rctx1.stroke();
+            rctx1.fillStyle = '#0000ff';
+            rctx1.font = 'italic 10px Arial';
+            const refLabelX = ip1.x + rdx * 0.3;
+            const refLabelY = ip1.y + rdy * 0.3 + 10;
+            rctx1.fillText('Reflected Ray', refLabelX, refLabelY);
+            document.getElementById('reflectionInfo1').innerHTML = `i = r ≈ ${iDeg.toFixed(1)}°`;
+            document.getElementById('refFormula1').innerHTML = `Formula: i = r = ${iDeg.toFixed(1)}°`;
+        }
+        rc1.addEventListener('mousedown', e => { 
+            const rect = rc1.getBoundingClientRect(); 
+            const mx = e.clientX - rect.left, my = e.clientY - rect.top; 
+            if (Math.hypot(mx - sp1.x, my - sp1.y) < 10) dragging1 = true; 
+        });
+        rc1.addEventListener('mousemove', e => { 
+            if (!dragging1) return; 
+            const rect = rc1.getBoundingClientRect(); 
+            sp1.x = Math.max(0, Math.min(600, e.clientX - rect.left)); 
+            sp1.y = Math.min(199, e.clientY - rect.top); 
+            drawRef1(); 
+        });
+        rc1.addEventListener('mouseup', () => dragging1 = false);
+        function resetReflection1() { sp1 = {x:200,y:100}; drawRef1(); } 
+        drawRef1();
+        
+        // 2. Plane Mirror Image
+        const rc2 = document.getElementById('reflectionCanvas2');
+        const rctx2 = rc2.getContext('2d');
+        let obj2 = { x: 250, y: 150 };
+        let dragging2 = false;
+        function drawRef2() {
+            rctx2.clearRect(0, 0, 600, 400);
+            // Mirror
+            rctx2.strokeStyle = '#000'; rctx2.lineWidth = 2;
+            rctx2.beginPath(); rctx2.moveTo(0,200); rctx2.lineTo(600,200); rctx2.stroke();
+            rctx2.fillStyle = '#000';
+            rctx2.font = '12px Arial';
+            rctx2.fillText('Plane Mirror', 250, 190);
+            // Object
+            rctx2.beginPath(); rctx2.arc(obj2.x, obj2.y, 10, 0, 2*Math.PI); rctx2.fillStyle='yellow'; rctx2.fill(); rctx2.strokeStyle='black'; rctx2.lineWidth=2; rctx2.stroke();
+            rctx2.fillStyle = '#000';
+            rctx2.fillText('Object', obj2.x-20, obj2.y-25);
+            // Image
+            const distFront = 200 - obj2.y;
+            const imgY = 200 + distFront;
+            const imgX = obj2.x;
+            rctx2.beginPath(); rctx2.arc(imgX, imgY, 10, 0, 2*Math.PI); rctx2.fillStyle='lime'; rctx2.fill(); rctx2.strokeStyle='black'; rctx2.lineWidth=2; rctx2.stroke();
+            rctx2.fillStyle = '#000';
+            rctx2.fillText('Virtual Image', imgX-40, imgY+35);
+            // Virtual ray (low transparency dashed)
+            rctx2.beginPath(); rctx2.moveTo(obj2.x,obj2.y); rctx2.lineTo(imgX,imgY); rctx2.strokeStyle='rgba(255,0,0,0.3)'; rctx2.lineWidth=1; rctx2.setLineDash([5,5]); rctx2.stroke(); rctx2.setLineDash([]);
+            rctx2.fillStyle = 'rgba(255,0,0,0.5)';
+            rctx2.font = 'italic 10px Arial';
+            rctx2.fillText('Virtual Ray', obj2.x + 10, obj2.y + 10);
+            document.getElementById('reflectionInfo2').innerHTML = `Distance: ${Math.abs(distFront).toFixed(0)} px (Equal for both)`;
+            document.getElementById('refFormula2').innerHTML = `Formula: v = -u = -${distFront.toFixed(0)} px (virtual image)`;
+        }
+        rc2.addEventListener('mousedown', e => { 
+            const rect = rc2.getBoundingClientRect(); 
+            const mx = e.clientX - rect.left, my = e.clientY - rect.top; 
+            if (Math.hypot(mx - obj2.x, my - obj2.y) < 12) dragging2 = true; 
+        });
+        rc2.addEventListener('mousemove', e => { 
+            if (!dragging2) return; 
+            const rect = rc2.getBoundingClientRect(); 
+            obj2.x = Math.max(50, Math.min(550, e.clientX - rect.left)); 
+            obj2.y = Math.min(199, Math.max(50, e.clientY - rect.top)); 
+            drawRef2(); 
+        });
+        rc2.addEventListener('mouseup', () => dragging2 = false);
+        function resetReflection2() { obj2 = {x:250,y:150}; drawRef2(); } 
+        drawRef2();
+        
+        // 3. Concave Mirror
+        const rc3 = document.getElementById('reflectionCanvas3');
+        const rctx3 = rc3.getContext('2d');
+        const centerX = 300, centerY = 200;
+        const f = 100;
+        let u = 200;
+        function drawRef3() {
+            rctx3.clearRect(0, 0, 600, 400);
+            // Principal axis
+            rctx3.beginPath(); rctx3.moveTo(0,200); rctx3.lineTo(600,200); rctx3.strokeStyle='#000'; rctx3.lineWidth=1; rctx3.stroke();
+            // Mirror arc
+            rctx3.beginPath(); rctx3.arc(centerX, centerY, f, 0, Math.PI); rctx3.strokeStyle = '#000'; rctx3.lineWidth = 3; rctx3.stroke();
+            // Focus
+            const fX = centerX - f;
+            rctx3.beginPath(); rctx3.arc(fX, 200, 5, 0, 2*Math.PI); rctx3.fillStyle='yellow'; rctx3.fill(); rctx3.strokeStyle='#000'; rctx3.lineWidth=1; rctx3.stroke();
+            rctx3.fillStyle = '#000';
+            rctx3.font = '12px Arial';
+            rctx3.fillText('F', fX - 15, 205);
+            // Object
+            const h = 30;
+            const objY = 200 - h;
+            const objX = centerX - u;
+            rctx3.beginPath(); rctx3.moveTo(objX, objY); rctx3.lineTo(objX, objY + h); rctx3.strokeStyle='orange'; rctx3.lineWidth=3; rctx3.stroke();
+            rctx3.fillStyle = '#000';
+            rctx3.fillText('Object', objX - 30, objY - 5);
+            // Rays
+            const hitX = centerX - 50;
+            rctx3.beginPath(); rctx3.moveTo(objX, 200); rctx3.lineTo(hitX, 200); rctx3.lineTo(fX, 200); rctx3.strokeStyle='red'; rctx3.lineWidth=2; rctx3.stroke();
+            rctx3.beginPath(); rctx3.moveTo(objX, 200); rctx3.lineTo(fX, 200); rctx3.lineTo(centerX + 200, 200); rctx3.strokeStyle='blue'; rctx3.lineWidth=2; rctx3.stroke();
+            rctx3.fillStyle = 'red';
+            rctx3.font = 'italic 10px Arial';
+            rctx3.fillText('Parallel Ray', objX + 10, 190);
+            rctx3.fillStyle = 'blue';
+            rctx3.fillText('Focal Ray', objX + 10, 210);
+            // Image
+            const v = (f * u) / (u - f);
+            const m = -v / u;
+            const imgH = h * Math.abs(m);
+            const imgY = 200 + (v > 0 ? imgH : -imgH);
+            const imgX = centerX + Math.abs(v);
+            if (v > 0) {
+                rctx3.beginPath(); rctx3.moveTo(imgX, imgY - imgH); rctx3.lineTo(imgX, imgY); rctx3.strokeStyle='purple'; rctx3.lineWidth=3; rctx3.stroke();
+                rctx3.fillStyle = '#000';
+                rctx3.fillText('Real Image', imgX - 40, imgY + 10);
+            } else {
+                rctx3.beginPath(); rctx3.moveTo(imgX, imgY); rctx3.lineTo(imgX, imgY + imgH); rctx3.strokeStyle='rgba(128,0,128,0.3)'; rctx3.lineWidth=3; rctx3.setLineDash([5,5]); rctx3.stroke(); rctx3.setLineDash([]);
+                rctx3.fillStyle = 'rgba(128,0,128,0.5)';
+                rctx3.font = 'italic 10px Arial';
+                rctx3.fillText('Virtual Image', imgX - 40, imgY + 20);
+            }
+            document.getElementById('distValue').textContent = u;
+            document.getElementById('reflectionInfo3').innerHTML = `v ≈ ${v.toFixed(0)} px ${v > 0 ? '(Real, Inverted)' : '(Virtual, Erect)'}`;
+            document.getElementById('refFormula3').innerHTML = `Formula: 1/100 = 1/${v.toFixed(0)} + 1/${u} (f = 100 px)`;
+        }
+        document.getElementById('objDist').addEventListener('input', e => { u = parseInt(e.target.value); drawRef3(); });
+        function resetReflection3() { document.getElementById('objDist').value = 200; u = 200; drawRef3(); } 
+        drawRef3();
+        
+        // Refraction Sims
+        // 1. Air-Water Drag
+        const refc1 = document.getElementById('refractionCanvas1');
+        const refctx1 = refc1.getContext('2d');
+        const ipr1 = { x: 300, y: 200 };
+        let spr1 = { x: 200, y: 100 };
+        let dragRef1 = false;
+        const n = 1.33;
+        function drawRefrac1() {
+            refctx1.clearRect(0, 0, 600, 400);
+            // Interface
+            refctx1.strokeStyle = '#000'; refctx1.lineWidth = 2;
+            refctx1.beginPath(); refctx1.moveTo(0,200); refctx1.lineTo(600,200); refctx1.stroke();
+            refctx1.fillStyle = '#000';
+            refctx1.font = '12px Arial';
+            refctx1.fillText('Air-Water Interface', 200, 190);
+            // Water waves
+            refctx1.setLineDash([10,5]); refctx1.strokeStyle = 'rgba(0,100,255,0.3)'; refctx1.lineWidth = 1;
+            for (let y=210; y<400; y+=20) {
+                refctx1.beginPath(); refctx1.moveTo(0,y); refctx1.lineTo(600,y); refctx1.stroke();
+            }
+            refctx1.setLineDash([]);
+            refctx1.fillText('Water (n=1.33)', 10, 220);
+            // Source
+            refctx1.beginPath(); refctx1.arc(spr1.x, spr1.y, 6, 0, 2*Math.PI); refctx1.fillStyle='red'; refctx1.fill(); refctx1.strokeStyle='black'; refctx1.lineWidth=2; refctx1.stroke();
+            // Incident
+            const dx = ipr1.x - spr1.x;
+            const dy = ipr1.y - spr1.y;
+            const len = Math.sqrt(dx*dx + dy*dy);
+            refctx1.beginPath(); refctx1.moveTo(spr1.x,spr1.y); refctx1.lineTo(ipr1.x,ipr1.y); refctx1.strokeStyle='#ff0000'; refctx1.lineWidth=2; refctx1.stroke();
+            refctx1.fillStyle = '#ff0000';
+            refctx1.font = 'italic 10px Arial';
+            const incLabelX = spr1.x + dx * 0.3;
+            const incLabelY = spr1.y + dy * 0.3 - 10;
+            refctx1.fillText('Incident Ray', incLabelX, incLabelY);
+            // Apparent straight extension (low transparency dashed)
+            refctx1.beginPath(); refctx1.moveTo(ipr1.x,ipr1.y); refctx1.lineTo(ipr1.x + dx, ipr1.y + dy); refctx1.strokeStyle='rgba(255,0,0,0.3)'; refctx1.lineWidth=1; refctx1.setLineDash([5,5]); refctx1.stroke(); refctx1.setLineDash([]);
+            refctx1.fillStyle = 'rgba(255,0,0,0.5)';
+            refctx1.fillText('Apparent Path', ipr1.x + dx * 0.5 - 40, ipr1.y + dy * 0.5 + 10);
+            // Normal
+            refctx1.beginPath(); refctx1.moveTo(ipr1.x,ipr1.y-50); refctx1.lineTo(ipr1.x,ipr1.y+50); refctx1.strokeStyle='#00ff00'; refctx1.lineWidth=1; refctx1.stroke();
+            refctx1.fillStyle = '#00ff00';
+            refctx1.fillText('Normal', ipr1.x + 5, ipr1.y - 70);
+            // Angle labels (non-overlapping)
+            const angI = Math.atan2(dy, dx);
+            const iRad = Math.abs(Math.PI / 2 - angI);
+            const sinI = Math.sin(iRad);
+            const sinR = sinI / n;
+            const rRad = Math.asin(sinR);
+            const iDeg = iRad * 180 / Math.PI;
+            const rDeg = rRad * 180 / Math.PI;
+            refctx1.fillStyle = '#ff0000';
+            refctx1.font = 'bold 12px Arial';
+            refctx1.fillText(`∠i = ${iDeg.toFixed(1)}°`, spr1.x - 50, spr1.y + 20);
+            refctx1.fillStyle = '#0000ff';
+            refctx1.fillText(`∠r = ${rDeg.toFixed(1)}°`, ipr1.x + 10, ipr1.y + 70);
+            // Refracted
+            const refAng = angI + (iRad - rRad) * Math.sign(angI);
+            const rdx = Math.cos(refAng) * len;
+            const rdy = Math.sin(refAng) * len;
+            refctx1.beginPath(); refctx1.moveTo(ipr1.x,ipr1.y); refctx1.lineTo(ipr1.x + rdx, ipr1.y + rdy); refctx1.strokeStyle='#0000ff'; refctx1.lineWidth=2; refctx1.stroke();
+            refctx1.fillStyle = '#0000ff';
+            refctx1.font = 'italic 10px Arial';
+            const refLabelX = ipr1.x + rdx * 0.3;
+            const refLabelY = ipr1.y + rdy * 0.3 + 10;
+            refctx1.fillText('Refracted Ray', refLabelX, refLabelY);
+            document.getElementById('refractionInfo1').innerHTML = `i ≈ ${iDeg.toFixed(1)}°, r ≈ ${rDeg.toFixed(1)}°`;
+            document.getElementById('refracFormula1').innerHTML = `Formula: n = sin(${iDeg.toFixed(1)}°)/sin(${rDeg.toFixed(1)}°) ≈ ${ (Math.sin(iRad)/Math.sin(rRad)).toFixed(2) } (n=1.33)`;
+        }
+        refc1.addEventListener('mousedown', e => { 
+            const rect = refc1.getBoundingClientRect(); 
+            const mx = e.clientX - rect.left, my = e.clientY - rect.top; 
+            if (Math.hypot(mx - spr1.x, my - spr1.y) < 10) dragRef1 = true; 
+        });
+        refc1.addEventListener('mousemove', e => { 
+            if (!dragRef1) return; 
+            const rect = refc1.getBoundingClientRect(); 
+            spr1.x = Math.max(0, Math.min(600, e.clientX - rect.left)); 
+            spr1.y = Math.min(199, e.clientY - rect.top); 
+            drawRefrac1(); 
+        });
+        refc1.addEventListener('mouseup', () => dragRef1 = false);
+        function resetRefraction1() { spr1 = {x:200,y:100}; drawRefrac1(); } 
+        drawRefrac1();
+        
+        // 2. Glass Slab
+        const refc2 = document.getElementById('refractionCanvas2');
+        const refctx2 = refc2.getContext('2d');
+        const slabLeft = 200, slabRight = 400;
+        const slabTop = 180, slabBot = 220;
+        let spr2 = { x: 150, y: 100 };
+        let dragRef2 = false;
+        const nSlab = 1.5;
+        function drawRefrac2() {
+            refctx2.clearRect(0, 0, 600, 400);
+            // Slab
+            refctx2.fillStyle = 'rgba(200,200,255,0.3)'; refctx2.fillRect(slabLeft, slabTop, slabRight - slabLeft, slabBot - slabTop);
+            refctx2.strokeStyle = '#000'; refctx2.lineWidth = 2;
+            refctx2.strokeRect(slabLeft, slabTop, slabRight - slabLeft, slabBot - slabTop);
+            refctx2.fillStyle = '#000';
+            refctx2.font = '12px Arial';
+            refctx2.fillText('Glass Slab (n=1.5)', slabLeft + 50, slabTop - 5);
+            // Source
+            refctx2.beginPath(); refctx2.arc(spr2.x, spr2.y, 6, 0, 2*Math.PI); refctx2.fillStyle='red'; refctx2.fill(); refctx2.strokeStyle='black'; refctx2.lineWidth=2; refctx2.stroke();
+            // Hit on first face
+            const hit1y = 200;
+            const hit1 = {x: slabLeft, y: hit1y };
+            // Incident
+            refctx2.beginPath(); refctx2.moveTo(spr2.x,spr2.y); refctx2.lineTo(hit1.x, hit1.y); refctx2.strokeStyle='#ff0000'; refctx2.lineWidth=2; refctx2.stroke();
+            refctx2.fillStyle = '#ff0000';
+            refctx2.font = 'italic 10px Arial';
+            const incLabelX2 = spr2.x + (hit1.x - spr2.x) * 0.5;
+            const incLabelY2 = spr2.y + (hit1.y - spr2.y) * 0.5 - 10;
+            refctx2.fillText('Incident', incLabelX2, incLabelY2);
+            // Angles at first face (non-overlapping)
+            const dx1 = hit1.x - spr2.x;
+            const dy1 = hit1.y - spr2.y;
+            const angI1 = Math.atan2(dy1, dx1);
+            const iRad1 = Math.abs(Math.PI / 2 - angI1);
+            const sinI1 = Math.sin(iRad1);
+            const sinR1 = sinI1 / nSlab;
+            const rRad1 = Math.asin(sinR1);
+            const iDeg1 = iRad1 * 180 / Math.PI;
+            const rDeg1 = rRad1 * 180 / Math.PI;
+            refctx2.fillStyle = '#ff0000';
+            refctx2.font = 'bold 12px Arial';
+            refctx2.fillText(`∠i1 = ${iDeg1.toFixed(1)}°`, spr2.x - 50, spr2.y + 20);
+            refctx2.fillStyle = '#0000ff';
+            refctx2.fillText(`∠r1 = ${rDeg1.toFixed(1)}°`, hit1.x + 10, hit1.y + 70);
+            // Refracted in slab
+            const angR1 = angI1 + (iRad1 - rRad1) * Math.sign(angI1);
+            const slabThick = slabRight - slabLeft;
+            const rdx1 = Math.cos(angR1) * slabThick;
+            const rdy1 = Math.sin(angR1) * slabThick;
+            const hit2 = {x: slabRight, y: hit1.y + rdy1 };
+            refctx2.beginPath(); refctx2.moveTo(hit1.x, hit1.y); refctx2.lineTo(hit2.x, hit2.y); refctx2.strokeStyle='#0000ff'; refctx2.lineWidth=2; refctx2.stroke();
+            refctx2.fillStyle = '#0000ff';
+            const slabLabelX = hit1.x + rdx1 * 0.5;
+            const slabLabelY = hit1.y + rdy1 * 0.5 + 10;
+            refctx2.fillText('In Slab', slabLabelX, slabLabelY);
+            // Emergent
+            const extLen = 150;
+            const rdxE = Math.cos(angI1) * extLen;
+            const rdyE = Math.sin(angI1) * extLen;
+            refctx2.beginPath(); refctx2.moveTo(hit2.x, hit2.y); refctx2.lineTo(hit2.x + rdxE, hit2.y + rdyE); refctx2.strokeStyle='#ff0000'; refctx2.lineWidth=2; refctx2.stroke();
+            refctx2.fillStyle = '#ff0000';
+            const emLabelX = hit2.x + rdxE * 0.3;
+            const emLabelY = hit2.y + rdyE * 0.3 + 10;
+            refctx2.fillText('Emergent', emLabelX, emLabelY);
+            const shift = hit2.y - hit1.y;
+            document.getElementById('refractionInfo2').innerHTML = `Lateral Shift: ${Math.abs(shift).toFixed(1)} px`;
+            const lateralShift = slabThick * Math.sin(iRad1 - rRad1) / Math.cos(rRad1);
+            document.getElementById('refracFormula2').innerHTML = `Formula: Shift = ${slabThick} * sin(${iDeg1.toFixed(1)}° - ${rDeg1.toFixed(1)}°)/cos(${rDeg1.toFixed(1)}°) ≈ ${lateralShift.toFixed(1)} px (t=200 px)`;
+        }
+        refc2.addEventListener('mousedown', e => { 
+            const rect = refc2.getBoundingClientRect(); 
+            const mx = e.clientX - rect.left, my = e.clientY - rect.top; 
+            if (Math.hypot(mx - spr2.x, my - spr2.y) < 10) dragRef2 = true; 
+        });
+        refc2.addEventListener('mousemove', e => { 
+            if (!dragRef2) return; 
+            const rect = refc2.getBoundingClientRect(); 
+            spr2.x = Math.max(0, Math.min(150, e.clientX - rect.left)); 
+            spr2.y = Math.min(179, Math.max(50, e.clientY - rect.top)); 
+            drawRefrac2(); 
+        });
+        refc2.addEventListener('mouseup', () => dragRef2 = false);
+        function resetRefraction2() { spr2 = {x:150,y:100}; drawRefrac2(); } 
+        drawRefrac2();
+        
+        // 3. Apparent Depth
+        const refc3 = document.getElementById('refractionCanvas3');
+        const refctx3 = refc3.getContext('2d');
+        let depth = 100;
+        function drawRefrac3() {
+            refctx3.clearRect(0, 0, 600, 400);
+            // Beaker
+            refctx3.strokeStyle = '#000'; refctx3.lineWidth = 2;
+            refctx3.beginPath(); refctx3.moveTo(250,400); refctx3.lineTo(250,150); refctx3.lineTo(350,150); refctx3.lineTo(350,400); refctx3.stroke();
+            // Water
+            const surfaceY = 400 - depth;
+            refctx3.fillStyle = 'rgba(0,150,255,0.4)'; refctx3.fillRect(252, surfaceY, 296, depth);
+            // Waves
+            refctx3.setLineDash([5,5]); refctx3.strokeStyle = 'rgba(0,100,200,0.5)'; refctx3.lineWidth = 1;
+            for (let y = surfaceY + 10; y < 400; y += 15) {
+                refctx3.beginPath(); refctx3.moveTo(250, y); refctx3.lineTo(350, y); refctx3.stroke();
+            }
+            refctx3.setLineDash([]);
+            // Real coin
+            const realY = 400 - 10;
+            refctx3.beginPath(); refctx3.arc(300, realY, 10, 0, 2*Math.PI); refctx3.fillStyle='gold'; refctx3.fill(); refctx3.strokeStyle='brown'; refctx3.lineWidth=2; refctx3.stroke();
+            refctx3.fillStyle = '#000';
+            refctx3.font = '12px Arial';
+            refctx3.fillText('Real Coin', 310, realY + 15);
+            // Apparent path (low transparency dashed from eye level)
+            const appDepth = depth / n;
+            const appY = surfaceY - appDepth;
+            refctx3.beginPath(); refctx3.moveTo(300, 150); refctx3.lineTo(300, appY); refctx3.lineTo(300, realY); refctx3.strokeStyle='rgba(255,0,0,0.3)'; refctx3.lineWidth=1; refctx3.setLineDash([5,5]); refctx3.stroke(); refctx3.setLineDash([]);
+            refctx3.fillStyle = 'rgba(255,0,0,0.5)';
+            refctx3.font = 'italic 10px Arial';
+            refctx3.fillText('Apparent Path', 310, (appY + realY)/2 + 10);
+            // Apparent coin
+            refctx3.beginPath(); refctx3.arc(300, appY, 8, 0, 2*Math.PI); refctx3.fillStyle='gold'; refctx3.fill(); refctx3.strokeStyle='red'; refctx3.lineWidth=2; refctx3.stroke();
+            refctx3.fillStyle = '#000';
+            refctx3.fillText('Apparent', 310, appY + 15);
+            // Eye
+            refctx3.beginPath(); refctx3.arc(300, 140, 5, 0, 2*Math.PI); refctx3.fillStyle='gray'; refctx3.fill();
+            refctx3.fillText('Eye', 310, 145);
+            document.getElementById('depthValue').textContent = depth;
+            document.getElementById('refractionInfo3').innerHTML = `Real: ${depth}px, Apparent: ${appDepth.toFixed(1)}px`;
+            document.getElementById('refracFormula3').innerHTML = `Formula: Apparent = ${depth} / 1.33 ≈ ${appDepth.toFixed(1)} px`;
+        }
+        document.getElementById('waterDepth').addEventListener('input', e => { depth = parseInt(e.target.value); drawRefrac3(); });
+        function resetRefraction3() { document.getElementById('waterDepth').value = 100; depth = 100; drawRefrac3(); } 
+        drawRefrac3();
+        
+        // 4. Convex Lens
+        const refc4 = document.getElementById('refractionCanvas4');
+        const refctx4 = refc4.getContext('2d');
+        let uLens = 150;
+        const fLens = 80;
+        function drawRefrac4() {
+            refctx4.clearRect(0, 0, 600, 400);
+            // Principal axis
+            refctx4.beginPath(); refctx4.moveTo(0,200); refctx4.lineTo(600,200); refctx4.strokeStyle='#000'; refctx4.lineWidth=1; refctx4.stroke();
+            // Lens
+            refctx4.strokeStyle = '#000'; refctx4.lineWidth = 3;
+            refctx4.beginPath(); refctx4.moveTo(300,180); refctx4.lineTo(300,220); refctx4.stroke();
+            // Foci
+            refctx4.beginPath(); refctx4.arc(300 - fLens, 200, 3, 0, 2*Math.PI); refctx4.fillStyle='yellow'; refctx4.fill();
+            refctx4.beginPath(); refctx4.arc(300 + fLens, 200, 3, 0, 2*Math.PI); refctx4.fill();
+            refctx4.fillStyle = '#000';
+            refctx4.font = '12px Arial';
+            refctx4.fillText('F', 300 - fLens - 10, 205);
+            refctx4.fillText('F\'', 300 + fLens + 5, 205);
+            // Object
+            const hLens = 20;
+            const objYLens = 200 - hLens;
+            const objXLens = 300 - uLens;
+            refctx4.beginPath(); refctx4.moveTo(objXLens, objYLens); refctx4.lineTo(objXLens, objYLens + hLens); refctx4.strokeStyle='orange'; refctx4.lineWidth=3; refctx4.stroke();
+            refctx4.fillStyle = '#000';
+            refctx4.fillText('Object', objXLens - 30, objYLens - 5);
+            // Rays
+            const midY = objYLens + hLens / 2;
+            refctx4.beginPath(); refctx4.moveTo(objXLens, midY); refctx4.lineTo(300, midY); refctx4.lineTo(300 + fLens, midY); refctx4.strokeStyle='red'; refctx4.lineWidth=2; refctx4.stroke();
+            refctx4.fillStyle = 'red';
+            refctx4.font = 'italic 10px Arial';
+            refctx4.fillText('Parallel Ray', objXLens + 10, midY - 5);
+            refctx4.beginPath(); refctx4.moveTo(objXLens, midY); refctx4.lineTo(300 + 200, midY); refctx4.strokeStyle='green'; refctx4.lineWidth=2; refctx4.stroke();
+            refctx4.fillStyle = 'green';
+            refctx4.fillText('Central Ray', 300 + 50, midY - 5);
+            refctx4.beginPath(); refctx4.moveTo(objXLens, midY); refctx4.lineTo(300 - fLens, 200); refctx4.lineTo(300 + 200, 200); refctx4.strokeStyle='blue'; refctx4.lineWidth=2; refctx4.stroke();
+            refctx4.fillStyle = 'blue';
+            refctx4.fillText('Focal Ray', objXLens + 10, midY + 15);
+            // Image
+            const vLens = 1 / (1/fLens - 1/uLens);
+            const mLens = vLens / uLens;
+            const imgHLens = hLens * Math.abs(mLens);
+            const imgSign = mLens > 0 ? -1 : 1;
+            const imgXLens = 300 + Math.abs(vLens);
+            const imgYLens = 200 + imgSign * imgHLens / 2;
+            if (vLens > 0) {
+                refctx4.beginPath(); refctx4.moveTo(imgXLens, 200 + imgSign * imgHLens / 2); refctx4.lineTo(imgXLens, 200 - imgSign * imgHLens / 2); refctx4.strokeStyle='purple'; refctx4.lineWidth=3; refctx4.stroke();
+                refctx4.fillStyle = '#000';
+                refctx4.fillText('Real Image', imgXLens - 40, 200 + imgSign * imgHLens / 2 + 10);
+            } else {
+                refctx4.beginPath(); refctx4.moveTo(imgXLens, imgYLens); refctx4.lineTo(imgXLens, imgYLens + imgHLens); refctx4.strokeStyle='rgba(128,0,128,0.3)'; refctx4.lineWidth=3; refctx4.setLineDash([5,5]); refctx4.stroke(); refctx4.setLineDash([]);
+                refctx4.fillStyle = 'rgba(128,0,128,0.5)';
+                refctx4.font = 'italic 10px Arial';
+                refctx4.fillText('Virtual Image', imgXLens - 40, imgYLens + imgHLens + 10);
+            }
+            document.getElementById('lensDistValue').textContent = uLens;
+            document.getElementById('refractionInfo4').innerHTML = `v ≈ ${vLens.toFixed(0)}px ${vLens > 0 ? '(Real)' : '(Virtual)'}`;
+            document.getElementById('refracFormula4').innerHTML = `Formula: 1/80 = 1/${vLens.toFixed(0)} - 1/${uLens} (f=80 px)`;
+        }
+        document.getElementById('lensObjDist').addEventListener('input', e => { uLens = parseInt(e.target.value); drawRefrac4(); });
+        function resetRefraction4() { document.getElementById('lensObjDist').value = 150; uLens = 150; drawRefrac4(); } 
+        drawRefrac4();
+    </script>
+</body>
+</html>
